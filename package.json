@@ -1,0 +1,56 @@
+{
+  "name": "mutai-portfolio",
+  "description": "Mutai Patrick — portfolio (based on Brittany Chiang v4)",
+  "version": "1.0.0",
+  "author": "Mutai Patrick <kipkiruimutaipatrick@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mutai08/v4"
+  },
+  "keywords": [
+    "gatsby"
+  ],
+  "license": "MIT",
+  "browserslist": "> 0.25%, not dead",
+  "scripts": {
+    "build": "gatsby build",
+    "develop": "gatsby develop",
+    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
+    "start": "npm run develop",
+    "serve": "gatsby serve",
+    "clean": "gatsby clean",
+    "lint-staged": "lint-staged"
+  },
+  "dependencies": {
+    "@calcom/embed-react": "^1.5.1",
+    "ajv": "^8.20.0",
+    "animejs": "^3.2.2",
+    "babel-plugin-styled-components": "^2.1.4",
+    "gatsby": "^5.14.0",
+    "gatsby-plugin-image": "^3.14.0",
+    "gatsby-plugin-manifest": "^5.14.0",
+    "gatsby-plugin-react-helmet": "^6.16.0",
+    "gatsby-plugin-robots-txt": "^1.8.0",
+    "gatsby-plugin-sharp": "^5.14.0",
+    "gatsby-plugin-sitemap": "^6.14.0",
+    "gatsby-plugin-styled-components": "^6.14.0",
+    "gatsby-remark-external-links": "0.0.4",
+    "gatsby-source-filesystem": "^5.14.0",
+    "gatsby-transformer-remark": "^6.14.0",
+    "gatsby-transformer-sharp": "^5.14.0",
+    "lodash": "^4.17.21",
+    "prop-types": "^15.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet": "^6.1.0",
+    "react-transition-group": "^4.4.5",
+    "scrollreveal": "^4.0.9",
+    "styled-components": "^5.3.11"
+  },
+  "devDependencies": {
+    "prettier": "^2.8.8"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
