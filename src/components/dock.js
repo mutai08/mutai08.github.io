@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { socialMedia, email } from '@config';
+import { socialMedia, email, whatsappLink } from '@config';
 import { Icon } from '@components/icons';
 
 // Floating bottom bar that replaces v4's fixed left/right side columns.
@@ -98,6 +98,41 @@ const StyledDock = styled.div`
     pointer-events: none;
   }
 
+  .chat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background-color: #25d366;
+    color: #06301a;
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
+    font-weight: 600;
+    line-height: 1;
+    transition: var(--transition);
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: #06301a;
+      box-shadow: 0 6px 20px -6px #25d366;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+      padding: 9px 11px;
+
+      .chat-label {
+        display: none;
+      }
+    }
+  }
+
   .book {
     display: inline-flex;
     align-items: center;
@@ -135,6 +170,12 @@ const MailIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" style={{ fill: 'none' }} stroke="currentColor" strokeWidth="2" aria-hidden="true">
     <rect x="3" y="5" width="18" height="14" rx="2" />
     <path d="m3 7 9 6 9-6" />
+  </svg>
+);
+
+const ChatIcon = () => (
+  <svg viewBox="0 0 24 24" style={{ fill: 'currentColor' }} aria-hidden="true">
+    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
   </svg>
 );
 
@@ -237,6 +278,18 @@ const Dock = () => {
       </ul>
 
       <span className="divider" />
+
+      <a
+        className="chat"
+        href={whatsappLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
+        tabIndex={hidden ? -1 : 0}>
+        <ChatIcon />
+        <span className="chat-label">Chat</span>
+      </a>
 
       <a className="book" href="/#book" tabIndex={hidden ? -1 : 0}>
         <span className="dot" />

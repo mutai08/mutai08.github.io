@@ -13,6 +13,7 @@ Built with [Gatsby 5](https://www.gatsbyjs.com/). Design adapted from
 - Contact form (FormSubmit → email), WhatsApp and email links
 - Light/dark theme toggle (remembers choice, follows system on first visit)
 - Resume viewer dialog with PDF download
+- WhatsApp bot (`whatsapp-bot/`, deployed separately on Vercel): see [its README](whatsapp-bot/README.md)
 
 ## Editing content
 

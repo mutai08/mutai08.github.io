@@ -3,6 +3,13 @@ module.exports = {
   email: 'kipkiruimutaipatrick@gmail.com',
   phone: '+254703188031',
 
+  // WhatsApp bot (whatsapp-bot/). Put the bot's number here once it's live on the Cloud API,
+  // e.g. '254712345678'. Until then WhatsApp links open a chat with your own phone number.
+  whatsappBot: {
+    number: '',
+    greeting: 'Hi',
+  },
+
   // Cal.com booking. Create a free Cal.com account with username "mutai08" and a 15-minute
   // event with slug "15min" (Google Meet as location, Mon–Sat availability), or change this
   // to whatever your link is: cal.com/<calLink>
@@ -120,4 +127,11 @@ module.exports = {
     viewFactor,
     viewOffset: { top: 0, right: 0, bottom: 0, left: 0 },
   }),
+
+  // One place that builds every WhatsApp link on the site
+  whatsappLink: () => {
+    const { whatsappBot, phone } = module.exports;
+    const n = (whatsappBot.number || phone).replace(/\D/g, '');
+    return `https://wa.me/${n}?text=${encodeURIComponent(whatsappBot.greeting || 'Hi')}`;
+  },
 };
