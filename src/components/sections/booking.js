@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import Cal, { getCalApi } from '@calcom/embed-react';
-import { srConfig, booking, email, phone } from '@config';
+import { srConfig, booking, email, whatsappLink } from '@config';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 
@@ -222,7 +222,7 @@ const Booking = () => {
   }, [mounted]);
 
   const bookingUrl = `https://cal.com/${booking.calLink}`;
-  const whatsapp = `https://wa.me/${phone.replace(/\D/g, '')}`;
+  const whatsapp = whatsappLink();
 
   return (
     <StyledBookingSection id="book" ref={revealContainer}>
