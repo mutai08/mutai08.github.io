@@ -1,4 +1,5 @@
 ---
+cover: './images/stock-tracker.jpg'
 date: '2022-08-01'
 title: 'Stock-Tracker App'
 tech:

@@ -129,16 +129,16 @@ const GlobalStyle = createGlobalStyle`
     }
 
     &.fillHeight {
-      padding: 0 150px;
+      padding: 0 100px;
 
       @media (max-width: 1080px) {
-        padding: 0 100px;
+        padding: 0 60px;
       }
       @media (max-width: 768px) {
-        padding: 0 50px;
+        padding: 0 32px;
       }
       @media (max-width: 480px) {
-        padding: 0 25px;
+        padding: 0 20px;
       }
     }
   }

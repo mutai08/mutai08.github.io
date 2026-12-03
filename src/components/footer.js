@@ -68,7 +68,7 @@ const StyledCredit = styled.div`
 
 const Footer = () => {
   return (
-    <StyledFooter>
+    <StyledFooter id="site-footer">
       <StyledSocialLinks>
         <ul>
           {socialMedia &&

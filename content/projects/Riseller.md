@@ -1,4 +1,5 @@
 ---
+cover: './images/riseller.jpg'
 date: '2022-10-01'
 title: 'Riseller E-Commerce'
 tech:

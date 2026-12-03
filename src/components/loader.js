@@ -47,20 +47,20 @@ const Loader = ({ finishLoading }) => {
     loader
       .add({
         targets: '#logo path',
-        delay: 300,
-        duration: 1500,
+        delay: 150,
+        duration: 1100,
         easing: 'easeInOutQuart',
         strokeDashoffset: [anime.setDashoffset, 0],
       })
       .add({
         targets: '#logo #B',
-        duration: 700,
+        duration: 450,
         easing: 'easeInOutQuart',
         opacity: 1,
       })
       .add({
         targets: '#logo',
-        delay: 500,
+        delay: 250,
         duration: 300,
         easing: 'easeInOutQuart',
         opacity: 0,
@@ -76,9 +76,26 @@ const Loader = ({ finishLoading }) => {
   };
 
   useEffect(() => {
+    // Only play the intro once per browser session; repeat visits go straight to content
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('introSeen') === '1';
+      sessionStorage.setItem('introSeen', '1');
+    } catch (e) {
+      // storage unavailable — just play the intro
+    }
+    if (seen) {
+      finishLoading();
+      return undefined;
+    }
     const timeout = setTimeout(() => setIsMounted(true), 10);
+    // Failsafe: background tabs throttle animations, never leave visitors on a blank screen
+    const failsafe = setTimeout(() => finishLoading(), 3500);
     animate();
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      clearTimeout(failsafe);
+    };
   }, []);
 
   return (

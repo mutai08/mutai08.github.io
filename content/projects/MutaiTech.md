@@ -1,4 +1,5 @@
 ---
+cover: './images/mutaitech.jpg'
 date: '2026-08-01'
 title: 'MutaiTech Africa'
 tech:

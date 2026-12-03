@@ -1,4 +1,5 @@
 ---
+cover: './images/fanisi-africa.jpg'
 date: '2026-11-01'
 title: 'Fanisi Africa'
 tech:

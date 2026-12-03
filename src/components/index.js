@@ -17,3 +17,4 @@ export { default as Skills } from './sections/skills';
 export { default as Booking } from './sections/booking';
 export { default as ThemeToggle } from './themeToggle';
 export { default as ResumeModal } from './resumeModal';
+export { default as Dock } from './dock';
