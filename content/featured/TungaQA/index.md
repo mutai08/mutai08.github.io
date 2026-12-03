@@ -1,8 +1,8 @@
 ---
-date: '2'
+date: '3'
 title: 'Tunga QA Automation Suite'
 overline: 'QA'
-cover: './cover.png'
+cover: './cover.jpg'
 github: 'https://github.com/mutai08/Tunga_Media_Afrika_Test_Scripts'
 external: 'https://tunga.africa'
 tech:

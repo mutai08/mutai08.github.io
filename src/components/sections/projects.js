@@ -4,6 +4,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
+import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import { Icon } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 
@@ -26,8 +27,9 @@ const StyledProjectsSection = styled.section`
 
   .projects-grid {
     ${({ theme }) => theme.mixins.resetList};
+    width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     grid-gap: 15px;
     position: relative;
     margin-top: 50px;
@@ -69,22 +71,60 @@ const StyledProject = styled.li`
     align-items: flex-start;
     position: relative;
     height: 100%;
-    padding: 2rem 1.75rem;
-    border-radius: var(--border-radius);
+    padding: 0 1.5rem 1.75rem;
+    border-radius: 8px;
     background-color: var(--light-navy);
     transition: var(--transition);
-    overflow: auto;
+    overflow: hidden;
+  }
+
+  header {
+    width: 100%;
+  }
+
+  .project-thumb {
+    position: relative;
+    width: calc(100% + 3rem);
+    margin: 0 -1.5rem 1.25rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--lightest-navy), var(--light-navy));
+    border-bottom: 1px solid var(--lightest-navy);
+
+    .gatsby-image-wrapper,
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.4s var(--easing);
+    }
+
+    .placeholder {
+      ${({ theme }) => theme.mixins.flexCenter};
+      height: 100%;
+      color: var(--green);
+      font-family: var(--font-mono);
+      font-size: 42px;
+      letter-spacing: 2px;
+      opacity: 0.8;
+    }
+  }
+
+  &:hover .project-thumb .gatsby-image-wrapper {
+    transform: scale(1.04);
   }
 
   .project-top {
     ${({ theme }) => theme.mixins.flexBetween};
-    margin-bottom: 35px;
+    align-items: center;
+    margin-bottom: 6px;
 
     .folder {
       color: var(--green);
       svg {
-        width: 40px;
-        height: 40px;
+        width: 22px;
+        height: 22px;
       }
     }
 
@@ -182,6 +222,11 @@ const Projects = () => {
               tech
               github
               external
+              cover {
+                childImageSharp {
+                  gatsbyImageData(width: 640, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
+                }
+              }
             }
             html
           }
@@ -213,11 +258,26 @@ const Projects = () => {
 
   const projectInner = node => {
     const { frontmatter, html } = node;
-    const { github, external, title, tech } = frontmatter;
+    const { github, external, title, tech, cover } = frontmatter;
+    const image = getImage(cover);
+    const initials = title
+      .split(' ')
+      .slice(0, 2)
+      .map(w => w[0])
+      .join('');
 
     return (
       <div className="project-inner">
         <header>
+          <div className="project-thumb">
+            {image ? (
+              <GatsbyImage image={image} alt={`${title} screenshot`} />
+            ) : (
+              <div className="placeholder" aria-hidden="true">
+                {initials}
+              </div>
+            )}
+          </div>
           <div className="project-top">
             <div className="folder">
               <Icon name="Folder" />
@@ -242,9 +302,13 @@ const Projects = () => {
           </div>
 
           <h3 className="project-title">
-            <a href={external} target="_blank" rel="noreferrer">
-              {title}
-            </a>
+            {external || github ? (
+              <a href={external || github} target="_blank" rel="noreferrer">
+                {title}
+              </a>
+            ) : (
+              title
+            )}
           </h3>
 
           <div className="project-description" dangerouslySetInnerHTML={{ __html: html }} />

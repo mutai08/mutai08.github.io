@@ -1,4 +1,5 @@
 ---
+cover: './images/carwash.jpg'
 date: '2021-06-01'
 title: 'Carwash Booking'
 tech:

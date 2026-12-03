@@ -256,7 +256,7 @@ const StyledProject = styled.li`
     a {
       width: 100%;
       height: 100%;
-      background-color: var(--green);
+      background-color: var(--light-navy);
       border-radius: var(--border-radius);
       vertical-align: middle;
 
@@ -265,9 +265,7 @@ const StyledProject = styled.li`
         background: transparent;
         outline: 0;
 
-        &:before,
         .img {
-          background: transparent;
           filter: none;
         }
       }
@@ -284,20 +282,29 @@ const StyledProject = styled.li`
         z-index: 3;
         transition: var(--transition);
         background-color: var(--navy);
-        mix-blend-mode: screen;
+        opacity: 0.25;
+        border-radius: var(--border-radius);
+
+        @media (max-width: 768px) {
+          opacity: 0.8;
+        }
+      }
+
+      &:hover:before,
+      &:focus:before {
+        opacity: 0;
       }
     }
 
     .img {
       border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1) brightness(90%);
+      box-shadow: 0 10px 30px -15px var(--navy-shadow);
 
       @media (max-width: 768px) {
         object-fit: cover;
         width: auto;
         height: 100%;
-        filter: grayscale(100%) contrast(1) brightness(50%);
+        filter: none;
       }
     }
   }

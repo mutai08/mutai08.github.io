@@ -1,9 +1,10 @@
 ---
-date: '4'
+date: '2'
 title: 'Airsup Kenya'
 overline: 'Logistics'
-cover: './cover.png'
+cover: './cover.jpg'
 github: 'https://github.com/mutai08/Airsup-Kenya'
+external: 'https://airsup-kenya.vercel.app'
 tech:
   - Fleet management
   - Dashboards

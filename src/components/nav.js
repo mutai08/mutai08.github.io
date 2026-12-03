@@ -148,6 +148,10 @@ const StyledLinks = styled.div`
       a {
         padding: 10px;
 
+        &.active {
+          color: var(--green);
+        }
+
         &:before {
           content: '0' counter(item) '.';
           margin-right: 5px;
@@ -176,6 +180,38 @@ const Nav = ({ isHome }) => {
   const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
+
+  const [active, setActive] = useState('');
+
+  // Scroll-spy: highlight the nav link for the section currently on screen
+  useEffect(() => {
+    if (!isHome) {
+      return undefined;
+    }
+    const ids = navLinks.map(l => l.url.split('#')[1]).filter(Boolean);
+    const io = new IntersectionObserver(
+      entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            setActive(e.target.id);
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    const observe = () =>
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          io.observe(el);
+        }
+      });
+    const t = setTimeout(observe, 500);
+    return () => {
+      clearTimeout(t);
+      io.disconnect();
+    };
+  }, [isHome]);
 
   const handleScroll = () => {
     setScrolledToTop(window.pageYOffset < 50);
@@ -256,7 +292,9 @@ const Nav = ({ isHome }) => {
                 {navLinks &&
                   navLinks.map(({ url, name }, i) => (
                     <li key={i}>
-                      <Link to={url}>{name}</Link>
+                      <Link to={url} className={url.endsWith(`#${active}`) ? 'active' : ''}>
+                            {name}
+                          </Link>
                     </li>
                   ))}
               </ol>
@@ -283,7 +321,9 @@ const Nav = ({ isHome }) => {
                     navLinks.map(({ url, name }, i) => (
                       <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
                         <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
-                          <Link to={url}>{name}</Link>
+                          <Link to={url} className={url.endsWith(`#${active}`) ? 'active' : ''}>
+                            {name}
+                          </Link>
                         </li>
                       </CSSTransition>
                     ))}

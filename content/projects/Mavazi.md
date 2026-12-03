@@ -1,4 +1,5 @@
 ---
+cover: './images/mavazi.jpg'
 date: '2026-11-20'
 title: 'Mavazi'
 tech:

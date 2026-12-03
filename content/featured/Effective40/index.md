@@ -1,8 +1,8 @@
 ---
-date: '3'
+date: '6'
 title: 'Effective 40'
 overline: 'Education'
-cover: './cover.png'
+cover: './cover.jpg'
 external: 'https://elimu-platform.vercel.app/'
 tech:
   - JavaScript

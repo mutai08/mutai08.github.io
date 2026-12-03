@@ -2,7 +2,7 @@
 date: '1'
 title: 'TMIS Africa'
 overline: 'Tunga Media Africa'
-cover: './cover.png'
+cover: './cover.jpg'
 external: 'https://develop.tmis-africa.pages.dev'
 tech:
   - Flutter
